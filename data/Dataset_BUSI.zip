@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#880000">
+<meta name="robots" content="nofollow,noarchive,noindex">
+<title>Security check | Cairo University</title>
+<link rel="preconnect" href="https://www.google.com">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<style nonce="dtSponI1HRrwWdjQTQAgyROo71oXnrwQ">
+  /* Colors taken from the Cairo University identity (same as the error pages) */
+  :root {
+    --parchment: #f4efd6;
+    --maroon: #880000;
+    --navy: #333065;
+    --ochre: #a8743f;
+    --ink: #3c2420;
+    --muted: #6b5548;
+    --line: #d9cfae;
+    --on-maroon: #fffaf0;
+    --alert-bg: #f6dcd6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --parchment: #1d1512;
+      --maroon: #e0786c;
+      --navy: #aeaae6;
+      --ochre: #d6a56f;
+      --ink: #f1e9d2;
+      --muted: #c2b29c;
+      --line: #3e2f28;
+      --on-maroon: #1d1512;
+      --alert-bg: #3a201c;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 22px;
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: "Segoe UI", Tahoma, "Noto Sans", "Noto Sans Arabic", Arial, sans-serif;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  main { width: 100%; max-width: 880px; }
+
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 44px;
+    padding-bottom: 14px;
+    border-bottom: 3px solid var(--maroon);
+    color: var(--navy);
+    font-size: 17px;
+    font-weight: 700;
+  }
+  header .ar { font-size: 19px; text-align: right; }
+  header img { display: block; height: 68px; width: auto; }
+
+  /* Outlined shield in place of the big error code */
+  .hero { display: block; width: clamp(96px, 18vw, 150px); height: auto; color: var(--maroon); }
+  .hero path { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+
+  .rule { display: flex; gap: 6px; margin: 24px 0 38px; }
+  .rule span { display: block; height: 8px; }
+  .rule span:first-child { width: 72px; background: var(--maroon); }
+  .rule span:last-child { width: 28px; background: var(--navy); }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .ar { direction: rtl; text-align: right; }
+  h1, h2 { margin: 0 0 10px; font-size: 28px; line-height: 1.25; color: var(--navy); font-weight: 700; }
+  .ar h2 { font-size: 30px; }
+  p { margin: 0; max-width: 44ch; font-size: 17px; color: var(--muted); }
+  .ar p { font-size: 18px; line-height: 1.8; }
+
+  /* Challenge area */
+  .challenge {
+    margin-top: 40px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  #recaptcha-container { display: flex; justify-content: center; align-items: center; min-height: 78px; }
+  #challenge-error:empty { display: none; }
+  #challenge-error {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 10px 14px;
+    border-inline-start: 4px solid var(--maroon);
+    background: var(--alert-bg);
+    color: var(--ink);
+    font-size: 15px;
+  }
+  #challenge-error .msg { display: block; }
+  #challenge-error .msg[dir="rtl"] { text-align: right; margin-top: 4px; }
+  .legal { max-width: none; font-size: 13px; text-align: center; }
+  .legal a { color: var(--navy); font-weight: 600; }
+  .noscript {
+    max-width: none;
+    padding: 10px 14px;
+    border-inline-start: 4px solid var(--maroon);
+    background: var(--alert-bg);
+    color: var(--ink);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 22px;
+    border: 1.5px solid var(--maroon);
+    border-radius: 6px;
+    background: var(--maroon);
+    color: var(--on-maroon);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .btn.secondary { background: transparent; color: var(--navy); border-color: var(--navy); }
+  .btn:hover { opacity: .88; }
+  .btn:focus-visible { outline: 3px solid var(--ochre); outline-offset: 3px; }
+  #recaptcha-verify { font-size: 16px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+
+  .details {
+    margin-top: 44px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .details p { font-size: 14px; max-width: none; margin-bottom: 10px; }
+  .nowrap { white-space: nowrap; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 18px; margin: 0; }
+  dt { font-weight: 600; color: var(--ochre); }
+  dd { margin: 0; word-break: break-all; }
+  .powered { margin-top: 18px; font-size: 12px; max-width: none; opacity: .8; }
+  .powered a { color: inherit; }
+
+  .hidden { display: none !important; }
+  /* Legal text is shown on the page, so the floating Google badge can be hidden */
+  .grecaptcha-badge { visibility: hidden !important; }
+
+  @media (max-width: 640px) {
+    body {
+      align-items: flex-start;
+      padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+               max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    }
+    header { font-size: 14px; gap: 10px; margin-bottom: 28px; padding-bottom: 12px; }
+    header .ar { font-size: 16px; }
+    header img { height: 52px; }
+    .hero { width: 84px; }
+    .rule { margin: 18px 0 26px; }
+    .cols { grid-template-columns: 1fr; gap: 26px; }
+    h1, h2 { font-size: 23px; }
+    .ar h2 { font-size: 25px; }
+    p { font-size: 16px; max-width: none; }
+    .ar p { font-size: 17px; }
+    .challenge { margin-top: 28px; padding: 16px 8px; }
+    .actions { flex-direction: column; gap: 10px; margin-top: 26px; }
+    .actions .btn { width: 100%; font-size: 15px; padding: 12px 16px; }
+    .details { margin-top: 32px; }
+    dl { grid-template-columns: 1fr; gap: 0; }
+    dt { margin-top: 8px; }
+  }
+  /* reCAPTCHA checkbox is 304px wide; scale it on very small screens */
+  @media (max-width: 340px) {
+    #recaptcha-container { transform: scale(.88); transform-origin: center; }
+  }
+  @media (max-width: 360px) {
+    header { grid-template-columns: 1fr; justify-items: center; gap: 6px; text-align: center; }
+    header .ar { text-align: center; }
+    header img { order: -1; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span lang="en">Cairo University</span>
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAACICAMAAAA8hl4RAAAB/lBMVEVeYV6kpaTV5ehgYWCmqp+lpaWhzdgiKSVdXV2foJ9fJiRoaGiRaTyPb2fc3dx2gXrj2bzLzco8QztjUzatvMbHkGReeYaGe4IhHkJghoy7hDrCvsIsT1NxMkqrkmi+wqkpKSk8PDwAAFV/f/+DEBTMfznKv57Bwb3t58kAAAD8+/n389kCAQBVVFF2dXGHAgNpaGbq6eiMiIQzNDLEhkxuZVZHJRJMSUhORjeGhoY1GQ1KOSyXl5Oqqai4hlG2tbDCwsIzMzPX1tDMyciFeW4yJRZzBwYuKSdqSC9rWVCNWkKrppZQAgM1M2SOZ08XFRGLhXXMx7U2BgT///+z6PdKKSfFklV0VTTDvKozLmjk3MzFlGdOaXOzimeinJS4lG1/f3+se1BNNBeGWDk1OkmWdVPEgz0XFjOo1tq5kliqqqoqGDIkIkdcXGjX07lmRkWRmaLs575IGw94e4OUpKjIfktwhYmUkXn+/v5JPEdkPCuq2OXp3eE5OTkuREttEREAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABfqzOyAAAAgHRSTlPlXv+Q/w7//wSL/2f//yn//037//7/8v///////////3qGAwL///9G/gD+///+/v/+/P79/////P90///+/v/+dXb+/v////7////////////+/wf///////////////8D////////////A/////////////7///8k/////wT//+FZflYAAA8ESURBVHjavZsJY9pIsoAxvjK5z8nbmdnrnaKl1tOB1Bq1jlmBLBFlkDC28UIwxjbeSbLjZJKMcyd/fasF2AaDYwPZsjksS/pU1VXV1epWJlfN/Vskk8vN/fjVZe46gK4TLH1tIfMA+gnL6KsKnF76278DBCL2QRbBX0/EEyBJ+IoSnACJQiBKYlf6n+L4thXTHyndRTwSafiYdBsR1AEQRhziZyqInY9D1jCIm0B+673OEJQMg/iLc9gh7KrPuhCkTA3i60XDKG1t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" alt="Cairo University emblem | شعار جامعة القاهرة">
+    <span class="ar" lang="ar">جامعة القاهرة</span>
+  </header>
+
+  <svg class="hero" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <path d="M32 4 L54 12 V30 C54 44 44.5 54.5 32 60 C19.5 54.5 10 44 10 30 V12 Z"/>
+    <path d="M22 32 L29 39 L43 25"/>
+  </svg>
+  <div class="rule" aria-hidden="true"><span></span><span></span></div>
+
+  <div class="cols">
+    <section lang="en">
+      <h1>Security check</h1>
+      <p>Before you continue, please confirm you are not a robot. This protects university websites from automated attacks.</p>
+    </section>
+    <section class="ar" lang="ar">
+      <h2>التحقق الأمني</h2>
+      <p>قبل المتابعة، يرجى تأكيد أنك لست روبوتًا. يساعد ذلك في حماية مواقع الجامعة من الهجمات الآلية.</p>
+    </section>
+  </div>
+
+  <div class="challenge">
+    <p id="challenge-error" role="alert"></p>
+    <noscript>
+      <p class="noscript">JavaScript must be enabled to complete this check. &nbsp;|&nbsp; <span lang="ar" dir="rtl">يجب تفعيل JavaScript لإكمال هذا التحقق.</span></p>
+    </noscript>
+    <div id="recaptcha-container">
+            <button
+        id="recaptcha-verify"
+        class="btn g-recaptcha hidden"
+        data-sitekey="6LdEYectAAAAADA47FhUrhfTfB24VKCv7-rNOKex"
+        data-callback="onSubmit"
+        data-error-callback="v3_error"
+        data-expired-callback="v3_error"
+        data-action="submit"
+      >I'm not a robot &nbsp;|&nbsp; لست روبوتًا</button>
+          </div>
+    <p class="legal">
+      This site is protected by reCAPTCHA and the Google
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+      and
+      <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a>
+      apply.
+    </p>
+  </div>
+
+    <form class="hidden" method="POST" action="/challenge" id="form">
+    <input type="hidden" name="token" id="token">
+    <input type="hidden" name="next" value="&#47;Dataset_BUSI.zip">
+  </form>
+  
+  <div class="actions">
+    <button type="button" class="btn" id="challenge-retry">Reload check &nbsp;|&nbsp; إعادة التحقق</button>
+    <a class="btn secondary" id="report" href="mailto:it-support@cu.edu.eg">Report a problem &nbsp;|&nbsp; الإبلاغ عن مشكلة</a>
+  </div>
+
+  <div class="details">
+    <p>Having trouble? Check your connection and allow this page to load content from google.com. If it still does not work, contact IT support at <span class="nowrap">it-support@cu.edu.eg</span> and include these details.</p>
+    <dl>
+      <dt>Check</dt><dd>Bot protection (reCAPTCHA)</dd>
+      <dt>Time</dt><dd id="time">-</dd>
+      <dt>Page</dt><dd id="page">-</dd>
+    </dl>
+    <p class="powered">Protected by <a href="https://www.bunkerweb.io" target="_blank" rel="noopener noreferrer">BunkerWeb</a></p>
+  </div>
+</main>
+<script nonce="HcUyF4vZEpnncHR49OmVcjAdKyJgwFYj">
+  // No error banner: the reCAPTCHA widget shows its own messages.
+  function challenge_error() {}
+  // Errors from the invisible (v3) widget; the classic branch overrides this
+  var v3_error = function () { challenge_error(); };
+  document.getElementById("challenge-retry").addEventListener("click", function () {
+    window.location.reload();
+  });
+  (function () {
+    var time = new Date().toISOString().replace("T", " ").slice(0, 19) + " UTC";
+    var page = window.location.href;
+    document.getElementById("time").textContent = time;
+    document.getElementById("page").textContent = page;
+    var body = "Check: Bot protection (reCAPTCHA)\nTime: " + time + "\nPage: " + page + "\n\nWhat I was doing:\n";
+    document.getElementById("report").href = "mailto:it-support@cu.edu.eg?subject=" +
+      encodeURIComponent("Website security check problem") + "&body=" + encodeURIComponent(body);
+  })();
+</script>
+<script type="text/javascript" nonce="HcUyF4vZEpnncHR49OmVcjAdKyJgwFYj">
+  const isDarkMode = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  // With a v2 (checkbox) key, the invisible attempt always fails first.
+  // Only report that failure when the invisible widget is actually in use.
+  v3_error = function () { if (usedVersion === "invisible") challenge_error(); };
+  var onSubmit = function (e) {
+      document.getElementById("challenge-error").textContent = "";
+      document.getElementById("token").value = e;
+      document.getElementById("form").submit();
+    },
+    onExpired = challenge_error,
+    usedVersion = "v2",
+    onv2Callback = function () {
+      if ("invisible" !== usedVersion) {
+        document.getElementById("recaptcha-verify").remove();
+        var e = document.createElement("div");
+        e.id = "recaptcha-v2-verify";
+        e.className = "g-recaptcha";
+        e.setAttribute("data-sitekey", "6LdEYectAAAAADA47FhUrhfTfB24VKCv7-rNOKex");
+        e.setAttribute("data-callback", "onSubmit");
+        e.setAttribute("data-expired-callback", "onExpired");
+        e.setAttribute("data-action", "submit");
+        document.getElementById("recaptcha-container").appendChild(e);
+        grecaptcha.ready(function () {
+          grecaptcha.render("recaptcha-v2-verify", {
+            sitekey: "6LdEYectAAAAADA47FhUrhfTfB24VKCv7-rNOKex",
+            callback: onSubmit,
+            "expired-callback": onExpired,
+            "error-callback": challenge_error,
+            action: "submit",
+            theme: isDarkMode ? "dark" : "light",
+          });
+        });
+      }
+    },
+    onv3Callback = function () {
+      usedVersion = "invisible";
+      document.getElementById("recaptcha-verify").classList.remove("hidden");
+      grecaptcha.ready(function () {
+        document.getElementById("recaptcha-verify").addEventListener("click", async function () {
+          try {
+            await grecaptcha.execute();
+          } catch (error) {
+            challenge_error();
+          }
+        });
+      });
+    };
+</script>
+<script data-challenge-script src="https://www.google.com/recaptcha/api.js?onload=onv3Callback&render=6LdEYectAAAAADA47FhUrhfTfB24VKCv7-rNOKex&trustedtypes=true" nonce="HcUyF4vZEpnncHR49OmVcjAdKyJgwFYj"></script>
+<script data-challenge-script defer="defer" src="https://www.google.com/recaptcha/api.js?onload=onv2Callback&trustedtypes=true" nonce="HcUyF4vZEpnncHR49OmVcjAdKyJgwFYj"></script>
+</body>
+</html>

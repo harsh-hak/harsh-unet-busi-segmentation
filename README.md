@@ -37,8 +37,8 @@ This project demonstrates a U-Net architecture for breast ultrasound image segme
 ## Running the Project
 1. **Download BUSI dataset** via Kaggle MCP or manually
 2. **Run training**: `python train_unet_busi.py`
-2. **Results saved to**: `/kaggle/working/results/`
-3. **Outputs include**: 
+3. **Results saved to**: `/kaggle/working/results/`
+4. **Outputs include**: 
    - Training curves (loss, Dice)
    - Prediction/uncertainty images
    - Model checkpoints (`.h5` files)
